@@ -18,6 +18,7 @@ def log_call(
     cited_doc_ids: list[str],
     key_id: str,
     log_path: Path | None = None,
+    error: str = "",
     **_ignored: object,
 ) -> None:
     """Write timestamp, team, tool, query, outcome, cited doc_ids, and a short key id."""
@@ -34,6 +35,8 @@ def log_call(
         "cited_doc_ids": list(cited_doc_ids),
         "key_id": key_id,
     }
+    if error:
+        record["error"] = error
     path = log_path or LOG_PATH
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as handle:

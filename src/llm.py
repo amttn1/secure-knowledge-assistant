@@ -1,8 +1,11 @@
 """Gemini calls with a hard timeout and exponential backoff on HTTP 429."""
 
+import logging
 import os
 import threading
 import time
+
+logger = logging.getLogger(__name__)
 
 BASE_DELAY_SECONDS = 1.0
 MAX_ATTEMPTS = 5
@@ -11,6 +14,24 @@ LLM_TIMEOUT_SECONDS = 30
 
 class LLMTimeout(TimeoutError):
     """The model did not respond within LLM_TIMEOUT_SECONDS."""
+
+
+class LLMUnavailable(RuntimeError):
+    """Gemini failed on every retry. The message is safe to log."""
+
+
+def public_failure_reason(exc: BaseException) -> str:
+    """Exception type and message, with the API key removed."""
+    message = " ".join(str(exc).split())
+    secret = os.environ.get("GOOGLE_API_KEY", "").strip()
+    if secret and secret in message:
+        message = message.replace(secret, "[redacted]")
+    if len(message) > 300:
+        message = message[:300]
+    name = type(exc).__name__
+    if message:
+        return f"{name}: {message}"
+    return name
 
 
 def message_text(result: object) -> str:
@@ -81,8 +102,12 @@ def invoke_llm(llm: object, messages: list) -> object:
         except Exception as exc:
             if is_timeout(exc):
                 raise LLMTimeout(f"Gemini call exceeded {LLM_TIMEOUT_SECONDS}s") from exc
-            if not is_rate_limit(exc) or attempt == MAX_ATTEMPTS - 1:
+            if not is_rate_limit(exc):
                 raise
+            if attempt == MAX_ATTEMPTS - 1:
+                reason = f"Gemini failed after {MAX_ATTEMPTS} attempts: {public_failure_reason(exc)}"
+                logger.error(reason)
+                raise LLMUnavailable(reason) from exc
             time.sleep(delay)
             delay *= 2
     raise RuntimeError("LLM retry loop exited without a result")

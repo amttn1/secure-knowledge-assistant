@@ -36,13 +36,15 @@ def _unauthorized() -> JSONResponse:
 
 def _failure(exc: Exception) -> tuple[int, str]:
     """Map known outages to a clear 503. Every other failure stays a generic 500."""
-    from llm import LLMTimeout
+    from llm import LLMTimeout, LLMUnavailable
     from retrieve import EmptyIndex
 
     if isinstance(exc, EmptyIndex):
         return 503, "Vector index is empty"
     if isinstance(exc, LLMTimeout):
         return 503, "Unavailable"
+    if isinstance(exc, LLMUnavailable):
+        return 503, "Service temporarily unavailable"
     return 500, "Error"
 
 
@@ -63,6 +65,8 @@ def ask(body: AskRequest, x_api_key: str | None = Header(default=None, alias="X-
     try:
         result = run_agent(body.question, principal.team)
     except Exception as exc:
+        from llm import LLMUnavailable
+
         status_code, detail = _failure(exc)
         log_call(
             team=principal.team,
@@ -71,6 +75,7 @@ def ask(body: AskRequest, x_api_key: str | None = Header(default=None, alias="X-
             outcome="error",
             cited_doc_ids=[],
             key_id=principal.key_id,
+            error=str(exc) if isinstance(exc, LLMUnavailable) else "",
         )
         return JSONResponse(status_code=status_code, content={"detail": detail})
 

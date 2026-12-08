@@ -136,6 +136,35 @@ def test_empty_vector_index_returns_a_clear_error(monkeypatch, tmp_path):
     assert "general_key" not in log_text
 
 
+def test_gemini_failure_after_retries_returns_503(monkeypatch, tmp_path, caplog):
+    import logging
+
+    monkeypatch.setattr(audit, "LOG_PATH", tmp_path / "calls.jsonl")
+    monkeypatch.setattr(llm_mod.time, "sleep", lambda _seconds: None)
+    monkeypatch.setattr("retrieve.ensure_index", lambda chroma_path=None: None)
+    monkeypatch.setenv("GOOGLE_API_KEY", "super-secret-key")
+
+    class AlwaysLimited:
+        def invoke(self, messages):
+            raise RuntimeError("429 too many requests for key super-secret-key")
+
+    monkeypatch.setattr("agent._llm", lambda llm=None: AlwaysLimited())
+    with caplog.at_level(logging.ERROR, logger="llm"):
+        response = client.post("/ask", json={"question": QUESTION}, headers={"X-API-Key": "hr_key"})
+    assert response.status_code == 503
+    assert response.json() == {"detail": "Service temporarily unavailable"}
+    assert "super-secret-key" not in response.text
+    log_text = (tmp_path / "calls.jsonl").read_text(encoding="utf-8")
+    assert '"outcome": "error"' in log_text
+    assert "Gemini failed after 5 attempts" in log_text
+    assert "429 too many requests" in log_text
+    assert "[redacted]" in log_text
+    assert "super-secret-key" not in log_text
+    assert "hr_key" not in log_text
+    assert "super-secret-key" not in caplog.text
+    assert "Gemini failed after 5 attempts" in caplog.text
+
+
 def test_agent_errors_are_logged_without_returning_chunk_text(monkeypatch, tmp_path):
     monkeypatch.setattr(audit, "LOG_PATH", tmp_path / "calls.jsonl")
 
