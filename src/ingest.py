@@ -159,8 +159,9 @@ def build_chunks(docs_dir: Path) -> list[Chunk]:
 
 
 def open_client(chroma_path: Path) -> chromadb.PersistentClient:
-    chroma_path.mkdir(parents=True, exist_ok=True)
-    return chromadb.PersistentClient(path=str(chroma_path))
+    from retrieve import chroma_client
+
+    return chroma_client(chroma_path)
 
 
 def ingest(docs_dir: Path | None = None, chroma_path: Path | None = None) -> int:

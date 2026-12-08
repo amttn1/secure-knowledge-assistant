@@ -18,11 +18,22 @@ def team_filter(team: str) -> dict:
     return {"team": {"$in": ["all", team]}}
 
 
+def chroma_client(path: Path) -> chromadb.PersistentClient:
+    """Open a persistent Chroma client with product telemetry off."""
+    path.mkdir(parents=True, exist_ok=True)
+    return chromadb.PersistentClient(
+        path=str(path),
+        settings=chromadb.Settings(
+            anonymized_telemetry=False,
+            chroma_product_telemetry_impl="no_telemetry.NoTelemetry",
+        ),
+    )
+
+
 def get_collection(chroma_path: Path | None = None):
     """Open the knowledge collection. Missing or empty is a hard error, not zero hits."""
     path = chroma_path or CHROMA_DIR
-    path.mkdir(parents=True, exist_ok=True)
-    client = chromadb.PersistentClient(path=str(path))
+    client = chroma_client(path)
     try:
         collection = client.get_collection(name=COLLECTION_NAME)
     except (InvalidCollectionException, NotFoundError) as exc:

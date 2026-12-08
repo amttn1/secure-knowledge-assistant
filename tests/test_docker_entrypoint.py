@@ -25,6 +25,11 @@ class _Inner:
         await send({"type": "http.response.body", "body": b""})
 
 
+def test_compose_disables_chroma_telemetry():
+    text = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
+    assert 'ANONYMIZED_TELEMETRY: "False"' in text
+
+
 def test_health_does_not_reach_the_app():
     inner = _Inner()
     app = _Health(inner)

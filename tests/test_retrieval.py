@@ -32,6 +32,18 @@ def chroma_path(tmp_path_factory):
     return path
 
 
+def test_chroma_client_disables_telemetry(tmp_path, capsys):
+    from retrieve import chroma_client
+
+    client = chroma_client(tmp_path / "telemetry")
+    client.create_collection("knowledge")
+    assert client.get_settings().anonymized_telemetry is False
+    captured = capsys.readouterr()
+    assert "Failed to send telemetry" not in captured.err
+    assert "Failed to send telemetry" not in captured.out
+    assert "Anonymized telemetry enabled" not in captured.err
+
+
 def test_empty_vector_index_fails_before_embedding(monkeypatch, tmp_path):
     def forbid_embed(query):
         raise AssertionError("embedder should not run")

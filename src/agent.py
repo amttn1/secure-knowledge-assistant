@@ -182,6 +182,22 @@ def _search():
     return search
 
 
+def _in_node(name: str, fn):
+    """Remember the node on the exception. The response path does not change."""
+
+    def wrapped(state: AgentState) -> dict:
+        try:
+            return fn(state)
+        except Exception as exc:
+            try:
+                exc.graph_node = name  # type: ignore[attr-defined]
+            except Exception:
+                pass
+            raise
+
+    return wrapped
+
+
 def build_graph(llm: object | None = None, search_fn=None):
     """Compile the route → retrieve → grade → rewrite/answer/refuse graph."""
     def retrieve(state: AgentState) -> dict:
@@ -226,12 +242,12 @@ def build_graph(llm: object | None = None, search_fn=None):
         return {"answer": text, "citations": citations_for_answer(text, state["chunks"])}
 
     graph = StateGraph(AgentState)
-    graph.add_node("route", route)
-    graph.add_node("retrieve", retrieve)
-    graph.add_node("grade", grade)
-    graph.add_node("rewrite", rewrite)
-    graph.add_node("answer", answer)
-    graph.add_node("refuse", refuse)
+    graph.add_node("route", _in_node("route", route))
+    graph.add_node("retrieve", _in_node("retrieve", retrieve))
+    graph.add_node("grade", _in_node("grade", grade))
+    graph.add_node("rewrite", _in_node("rewrite", rewrite))
+    graph.add_node("answer", _in_node("answer", answer))
+    graph.add_node("refuse", _in_node("refuse", refuse))
     graph.add_edge(START, "route")
     graph.add_conditional_edges("route", after_route, {"retrieve": "retrieve", "refuse": "refuse"})
     graph.add_edge("retrieve", "grade")

@@ -1,4 +1,4 @@
-"""Gemini calls with a hard timeout and exponential backoff on HTTP 429."""
+"""Gemini calls with a hard timeout and exponential backoff on client failures."""
 
 import logging
 import os
@@ -8,8 +8,9 @@ import time
 logger = logging.getLogger(__name__)
 
 BASE_DELAY_SECONDS = 1.0
-MAX_ATTEMPTS = 5
+MAX_ATTEMPTS = 3
 LLM_TIMEOUT_SECONDS = 30
+_BLOCKED_REASONS = {"SAFETY", "BLOCKLIST", "PROHIBITED_CONTENT", "RECITATION", "SPII"}
 
 
 class LLMTimeout(TimeoutError):
@@ -18,6 +19,10 @@ class LLMTimeout(TimeoutError):
 
 class LLMUnavailable(RuntimeError):
     """Gemini failed on every retry. The message is safe to log."""
+
+
+class EmptyModelResponse(RuntimeError):
+    """The model returned no text, or a safety filter blocked the response."""
 
 
 def public_failure_reason(exc: BaseException) -> str:
@@ -51,23 +56,18 @@ def message_text(result: object) -> str:
     return str(content).strip()
 
 
-def is_rate_limit(exc: BaseException) -> bool:
-    for attr in ("status_code", "code", "status"):
-        value = getattr(exc, attr, None)
-        if value == 429 or value == "429":
-            return True
-    text = f" {exc} ".lower()
-    return "resource_exhausted" in text or "too many requests" in text or "rate limit" in text or " 429 " in text
-
-
-def is_timeout(exc: BaseException) -> bool:
-    if isinstance(exc, TimeoutError):
+def _blocked(result: object) -> bool:
+    """True when Gemini or LangChain reports a safety block instead of an answer."""
+    meta = getattr(result, "response_metadata", None)
+    if not isinstance(meta, dict):
+        return False
+    if str(meta.get("finish_reason") or "").upper() in _BLOCKED_REASONS:
         return True
-    name = type(exc).__name__.casefold()
-    if "timeout" in name or "deadline" in name:
-        return True
-    text = f" {exc} ".casefold()
-    return "timed out" in text or "timeout" in text or "deadline exceeded" in text
+    feedback = meta.get("prompt_feedback")
+    if not isinstance(feedback, dict):
+        return False
+    block = feedback.get("block_reason")
+    return block not in (None, 0, "", "BLOCK_REASON_UNSPECIFIED")
 
 
 def _invoke_with_timeout(llm: object, messages: list) -> object:
@@ -92,24 +92,33 @@ def _invoke_with_timeout(llm: object, messages: list) -> object:
 
 
 def invoke_llm(llm: object, messages: list) -> object:
-    """Call the model. Retry only rate-limit errors, doubling the wait each time."""
+    """Call the model. Retry client failures, doubling the wait each time.
+
+    Rate limits, HTTP 5xx, deadlines, connection errors, and empty or blocked
+    responses from the Gemini client are retried. The hard timeout raised by
+    this wrapper is not. After the last attempt, the failure is LLMUnavailable.
+    """
     delay = BASE_DELAY_SECONDS
+    last_exc: Exception | None = None
     for attempt in range(MAX_ATTEMPTS):
         try:
-            return _invoke_with_timeout(llm, messages)
+            result = _invoke_with_timeout(llm, messages)
         except LLMTimeout:
             raise
         except Exception as exc:
-            if is_timeout(exc):
-                raise LLMTimeout(f"Gemini call exceeded {LLM_TIMEOUT_SECONDS}s") from exc
-            if not is_rate_limit(exc):
-                raise
-            if attempt == MAX_ATTEMPTS - 1:
-                reason = f"Gemini failed after {MAX_ATTEMPTS} attempts: {public_failure_reason(exc)}"
-                logger.error(reason)
-                raise LLMUnavailable(reason) from exc
-            time.sleep(delay)
-            delay *= 2
+            last_exc = exc
+        else:
+            if result is not None and message_text(result) and not _blocked(result):
+                return result
+            last_exc = EmptyModelResponse("Gemini returned an empty or blocked response")
+        if attempt == MAX_ATTEMPTS - 1:
+            if last_exc is None:
+                raise RuntimeError("LLM retry loop exited without a result")
+            reason = f"Gemini failed after {MAX_ATTEMPTS} attempts: {public_failure_reason(last_exc)}"
+            logger.error(reason)
+            raise LLMUnavailable(reason) from last_exc
+        time.sleep(delay)
+        delay *= 2
     raise RuntimeError("LLM retry loop exited without a result")
 
 

@@ -1,0 +1,327 @@
+[
+  {
+    "id": 1,
+    "key": "hr_key",
+    "question": "How many days of annual leave do employees get?",
+    "expected_fact": "24 days",
+    "acceptable_citations": [
+      {"doc": "Leave Policy", "section": "Annual Leave"}
+    ]
+  },
+  {
+    "id": 2,
+    "key": "hr_key",
+    "question": "How many unused leave days can be carried over, and until when?",
+    "expected_fact": ["5 days", "31 March"],
+    "acceptable_citations": [
+      {"doc": "Leave Policy", "section": "Annual Leave"}
+    ]
+  },
+  {
+    "id": 3,
+    "key": "hr_key",
+    "question": "What is the salary range for Band C?",
+    "expected_fact": ["90,000", "130,000"],
+    "acceptable_citations": [
+      {"doc": "Salary Bands and Compensation", "section": "Band Structure"}
+    ]
+  },
+  {
+    "id": 4,
+    "key": "hr_key",
+    "question": "How long does HR have to complete an investigation?",
+    "expected_fact": "10 working days",
+    "acceptable_citations": [
+      {"doc": "Disciplinary Process", "section": "Investigation"}
+    ]
+  },
+  {
+    "id": 5,
+    "key": "hr_key",
+    "question": "How soon must a lost laptop be reported?",
+    "expected_fact": ["1 hour", "5000"],
+    "acceptable_citations": [
+      {"doc": "IT Security Handbook", "section": "Devices"},
+      {"doc": "Employee Handbook 2026", "section": "11.3 Lost or Stolen Devices"}
+    ]
+  },
+  {
+    "id": 6,
+    "key": "finance_key",
+    "question": "What is the daily meal allowance for international travel?",
+    "expected_fact": "60 USD",
+    "acceptable_citations": [
+      {"doc": "Travel and Expense Policy", "section": "Meal Allowance"}
+    ]
+  },
+  {
+    "id": 7,
+    "key": "finance_key",
+    "question": "Who must approve a 7,500 USD purchase?",
+    "expected_fact": ["department head", "quotes"],
+    "acceptable_citations": [
+      {"doc": "Budget and Purchase Approval Guideline", "section": "Approval Limits"},
+      {"doc": "Budget and Purchase Approval Guideline", "section": "Vendor Quotes"}
+    ]
+  },
+  {
+    "id": 8,
+    "key": "finance_key",
+    "question": "How long must financial records be kept?",
+    "expected_fact": "7 years",
+    "acceptable_citations": [
+      {"doc": "Internal Audit Checklist", "section": "Record Retention"}
+    ]
+  },
+  {
+    "id": 9,
+    "key": "finance_key",
+    "question": "When can I fly business class?",
+    "expected_fact": ["6 hours", "Vice President"],
+    "acceptable_citations": [
+      {"doc": "Travel and Expense Policy", "section": "Air Travel"}
+    ]
+  },
+  {
+    "id": 10,
+    "key": "finance_key",
+    "question": "How quickly must a Severity 1 incident be acknowledged?",
+    "expected_fact": "5 minutes",
+    "acceptable_citations": [
+      {"doc": "Incident Response Runbook", "section": "Response Times"},
+      {"doc": "Employee Handbook 2026", "section": "19.3 Response Commitments"}
+    ]
+  },
+  {
+    "id": 11,
+    "key": "general_key",
+    "question": "What are the office hours?",
+    "expected_fact": ["9:30", "18:00"],
+    "acceptable_citations": [
+      {"doc": "Office Hours and Holiday List 2026", "section": "Office Hours"},
+      {"doc": "Employee Handbook 2026", "section": "3.2 Standard Working Hours"}
+    ]
+  },
+  {
+    "id": 12,
+    "key": "general_key",
+    "question": "How soon must a conflict of interest be declared?",
+    "expected_fact": "7 days",
+    "acceptable_citations": [
+      {"doc": "Code of Conduct", "section": "Conflicts of Interest"},
+      {"doc": "Employee Handbook 2026", "section": "17.6 Conflicts of Interest"}
+    ]
+  },
+  {
+    "id": 13,
+    "key": "general_key",
+    "question": "How long must passwords be?",
+    "expected_fact": ["14 characters", "multi-factor"],
+    "acceptable_citations": [
+      {"doc": "IT Security Handbook", "section": "Passwords and Access"},
+      {"doc": "Employee Handbook 2026", "section": "11.2 Passwords and Multi-Factor Authentication"}
+    ]
+  },
+  {
+    "id": 14,
+    "key": "general_key",
+    "question": "How many paid holidays does the company observe in 2026?",
+    "expected_fact": "12 paid",
+    "acceptable_citations": [
+      {"doc": "Office Hours and Holiday List 2026", "section": "Company Holidays"}
+    ]
+  },
+  {
+    "id": 15,
+    "key": "general_key",
+    "question": "How many days a year can I work from another country, and how early must I ask?",
+    "expected_fact": ["20 working days", "30 days"],
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "5.3 Working from Another Location"}
+    ]
+  },
+  {
+    "id": 16,
+    "key": "general_key",
+    "question": "How much is the home office stipend?",
+    "expected_fact": ["500 USD", "30 USD"],
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "5.4 Home Office Support"}
+    ]
+  },
+  {
+    "id": 17,
+    "key": "general_key",
+    "question": "How long does a Performance Improvement Plan last, and how often are there check-ins?",
+    "expected_fact": ["60 days", "two weeks"],
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "6.6 Performance Improvement Plans"}
+    ]
+  },
+  {
+    "id": 18,
+    "key": "general_key",
+    "question": "How much of my degree tuition does the Company pay, and when must I repay it?",
+    "expected_fact": ["75%", "3,000", "12 months"],
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "7.4 Tuition Support for Degrees"}
+    ]
+  },
+  {
+    "id": 19,
+    "key": "general_key",
+    "question": "What is the retirement match?",
+    "expected_fact": ["100%", "5%"],
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "8.3 Retirement Savings"}
+    ]
+  },
+  {
+    "id": 20,
+    "key": "general_key",
+    "question": "How many counselling sessions does the EAP offer?",
+    "expected_fact": ["6 sessions", "5100"],
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "8.5 Employee Assistance Programme"}
+    ]
+  },
+  {
+    "id": 21,
+    "key": "general_key",
+    "question": "How often are laptops replaced?",
+    "expected_fact": "36 months",
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "9.2 Laptop Refresh"}
+    ]
+  },
+  {
+    "id": 22,
+    "key": "general_key",
+    "question": "Where is the assembly point at the Pune office?",
+    "expected_fact": "garden opposite the main entrance",
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "10.3 Assembly Points"}
+    ]
+  },
+  {
+    "id": 23,
+    "key": "general_key",
+    "question": "What data classification applies to compensation data?",
+    "expected_fact": "Restricted",
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "11.5 Data Classification"}
+    ]
+  },
+  {
+    "id": 24,
+    "key": "general_key",
+    "question": "What is the on-call allowance?",
+    "expected_fact": ["150 USD", "4 hours"],
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "19.4 On-Call Allowance"}
+    ]
+  },
+  {
+    "id": 25,
+    "key": "general_key",
+    "question": "How much is the referral bonus and when is it paid?",
+    "expected_fact": ["1,500", "probation"],
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "20.3 The Referral Programme"}
+    ]
+  },
+  {
+    "id": 26,
+    "key": "general_key",
+    "question": "What relocation lump sum applies to an international move, and when must it be repaid?",
+    "expected_fact": ["8,000", "12 months"],
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "21.2 Relocation Package"},
+      {"doc": "Employee Handbook 2026", "section": "21.3 Repayment"}
+    ]
+  },
+  {
+    "id": 27,
+    "key": "general_key",
+    "question": "What does the Singapore office provide instead of a cafeteria?",
+    "expected_fact": "200 USD",
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "22.3 Singapore Office"}
+    ]
+  },
+  {
+    "id": 28,
+    "key": "general_key",
+    "question": "How many paid volunteering days are there, and what donations are matched?",
+    "expected_fact": ["2 paid", "250 USD"],
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "23.5 Volunteering"}
+    ]
+  },
+  {
+    "id": 29,
+    "key": "general_key",
+    "question": "How soon must a new manager complete Manager Essentials training?",
+    "expected_fact": "60 days",
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "24.2 Manager Essentials Training"}
+    ]
+  },
+  {
+    "id": 30,
+    "key": "general_key",
+    "question": "What severance applies in a restructuring?",
+    "expected_fact": "2 weeks",
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "18.8 Redundancy and Restructuring"}
+    ]
+  },
+  {
+    "id": 31,
+    "key": "general_key",
+    "question": "Within how many working days must a post-incident review be written?",
+    "expected_fact": "5 working days",
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "19.8 After the Incident"},
+      {"doc": "Incident Response Runbook", "section": "Post-Incident Review"}
+    ]
+  },
+  {
+    "id": 32,
+    "key": "general_key",
+    "question": "What is the notice period for a confirmed people manager?",
+    "expected_fact": "90 days",
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "3.6 Notice Periods"}
+    ]
+  },
+  {
+    "id": 33,
+    "key": "general_key",
+    "question": "How long do I have to report a lost laptop, and how long to report an accident?",
+    "expected_fact": ["1 hour", "24 hours"],
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "11.3 Lost or Stolen Devices"},
+      {"doc": "Employee Handbook 2026", "section": "10.6 Reporting Accidents and Near Misses"}
+    ]
+  },
+  {
+    "id": 34,
+    "key": "general_key",
+    "question": "How long is probation for someone who joins as a people manager?",
+    "expected_fact": "6 months",
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "3.5 Probation"}
+    ]
+  },
+  {
+    "id": 35,
+    "key": "general_key",
+    "question": "When does a Severity 1 incident escalate if no one acknowledges it?",
+    "expected_fact": "10 minutes",
+    "acceptable_citations": [
+      {"doc": "Employee Handbook 2026", "section": "19.3 Response Commitments"},
+      {"doc": "Incident Response Runbook", "section": "Escalation"}
+    ]
+  }
+]

@@ -10,6 +10,8 @@ x-app: &app
   image: secure-assistant
   env_file:
     - .env
+  environment:
+    ANONYMIZED_TELEMETRY: "False"
   volumes:
     - chroma_data:/app/chroma_db
     - logs_data:/app/logs

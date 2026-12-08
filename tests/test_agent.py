@@ -280,14 +280,20 @@ def test_rate_limit_retries_with_exponential_backoff(monkeypatch):
     assert model.calls == 3
 
 
-def test_other_llm_errors_are_not_retried(monkeypatch):
+def test_generic_llm_errors_retry_then_raise_unavailable(monkeypatch):
     sleeps = []
     monkeypatch.setattr(llm_mod.time, "sleep", lambda seconds: sleeps.append(seconds))
 
     class Broken:
+        def __init__(self):
+            self.calls = 0
+
         def invoke(self, messages):
+            self.calls += 1
             raise RuntimeError("boom")
 
-    with pytest.raises(RuntimeError, match="boom"):
-        llm_mod.invoke_llm(Broken(), ["hello"])
-    assert sleeps == []
+    model = Broken()
+    with pytest.raises(llm_mod.LLMUnavailable, match="Gemini failed after 3 attempts"):
+        llm_mod.invoke_llm(model, ["hello"])
+    assert model.calls == 3
+    assert sleeps == [1.0, 2.0]
