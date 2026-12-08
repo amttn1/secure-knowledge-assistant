@@ -16,3 +16,5 @@ RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
 RETRIEVE_K = 20
 DEFAULT_K = 5
+# Cross-encoder relevance logit. Grade keeps a chunk only when its score is at least this value.
+RERANK_SCORE_THRESHOLD = 0.0

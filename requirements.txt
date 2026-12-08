@@ -3,3 +3,7 @@ chromadb==0.5.23
 sentence-transformers==3.4.1
 PyYAML==6.0.2
 pytest==8.3.5
+langgraph==1.0.5
+langchain-google-genai==4.1.1
+fastapi==0.128.0
+httpx==0.28.1

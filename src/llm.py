@@ -1,0 +1,57 @@
+"""Gemini calls with exponential backoff on HTTP 429."""
+
+import os
+import time
+
+BASE_DELAY_SECONDS = 1.0
+MAX_ATTEMPTS = 5
+
+
+def message_text(result: object) -> str:
+    if isinstance(result, str):
+        return result.strip()
+    content = getattr(result, "content", result)
+    if isinstance(content, str):
+        return content.strip()
+    if isinstance(content, list):
+        parts: list[str] = []
+        for block in content:
+            if isinstance(block, str):
+                parts.append(block)
+            elif isinstance(block, dict):
+                parts.append(str(block.get("text", "")))
+        return "".join(parts).strip()
+    return str(content).strip()
+
+
+def is_rate_limit(exc: BaseException) -> bool:
+    for attr in ("status_code", "code", "status"):
+        value = getattr(exc, attr, None)
+        if value == 429 or value == "429":
+            return True
+    text = f" {exc} ".lower()
+    return "resource_exhausted" in text or "too many requests" in text or "rate limit" in text or " 429 " in text
+
+
+def invoke_llm(llm: object, messages: list) -> object:
+    """Call the model. Retry only rate-limit errors, doubling the wait each time."""
+    delay = BASE_DELAY_SECONDS
+    for attempt in range(MAX_ATTEMPTS):
+        try:
+            return llm.invoke(messages)
+        except Exception as exc:
+            if not is_rate_limit(exc) or attempt == MAX_ATTEMPTS - 1:
+                raise
+            time.sleep(delay)
+            delay *= 2
+    raise RuntimeError("LLM retry loop exited without a result")
+
+
+def get_llm():
+    model_name = os.environ.get("GEMINI_MODEL", "").strip()
+    api_key = os.environ.get("GOOGLE_API_KEY", "").strip()
+    if not model_name or not api_key:
+        raise RuntimeError("GEMINI_MODEL and GOOGLE_API_KEY must be set")
+    from langchain_google_genai import ChatGoogleGenerativeAI
+
+    return ChatGoogleGenerativeAI(model=model_name, api_key=api_key, temperature=0, retries=0)

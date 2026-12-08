@@ -1,0 +1,100 @@
+"""POST /ask authentication, team source, and call log."""
+
+import subprocess
+
+from fastapi.testclient import TestClient
+
+import audit
+from api import app
+
+client = TestClient(app)
+RAW_KEYS = ("hr_key", "finance_key", "general_key", "revoked_key")
+RESTRICTED = "Salary bands are strictly confidential and must not be shared outside the HR team."
+QUESTION = "How many days of annual leave do employees receive?"
+
+
+def test_missing_invalid_and_revoked_keys_return_the_same_401(monkeypatch, tmp_path):
+    monkeypatch.setattr(audit, "LOG_PATH", tmp_path / "calls.jsonl")
+    missing = client.post("/ask", json={"question": QUESTION})
+    invalid = client.post("/ask", json={"question": QUESTION}, headers={"X-API-Key": "not-a-real-key"})
+    revoked = client.post("/ask", json={"question": QUESTION}, headers={"X-API-Key": "revoked_key"})
+    assert missing.status_code == invalid.status_code == revoked.status_code == 401
+    assert missing.json() == invalid.json() == revoked.json() == {"detail": "Unauthorized"}
+    for raw_key in RAW_KEYS:
+        found = subprocess.run(
+            ["grep", "-F", "-e", raw_key, str(tmp_path / "calls.jsonl")],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert found.returncode == 1
+        assert found.stdout == ""
+
+
+def test_ask_uses_team_from_the_key_and_logs_without_secrets(monkeypatch, tmp_path):
+    monkeypatch.setattr(audit, "LOG_PATH", tmp_path / "calls.jsonl")
+    seen = {}
+
+    def fake_run(question, team):
+        seen["question"] = question
+        seen["team"] = team
+        return {
+            "answer": RESTRICTED,
+            "citations": [
+                {
+                    "doc": "Salary Bands and Compensation",
+                    "section": "Band Structure",
+                    "version": "3.1",
+                    "doc_id": "hr-salary-bands",
+                }
+            ],
+            "team": team,
+            "rewrite_count": 0,
+        }
+
+    monkeypatch.setattr("api.run_agent", fake_run)
+    response = client.post(
+        "/ask",
+        json={"question": QUESTION, "team": "finance"},
+        headers={"X-API-Key": "hr_key"},
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert seen == {"question": QUESTION, "team": "hr"}
+    assert body["answer"] == RESTRICTED
+    assert body["citations"] == [
+        {"doc": "Salary Bands and Compensation", "section": "Band Structure", "version": "3.1"}
+    ]
+    assert "doc_id" not in response.text
+
+    log_text = (tmp_path / "calls.jsonl").read_text(encoding="utf-8")
+    assert '"team": "hr"' in log_text
+    assert '"outcome": "answered"' in log_text
+    assert "hr-salary-bands" in log_text
+    for needle in (*RAW_KEYS, RESTRICTED):
+        found = subprocess.run(
+            ["grep", "-F", "-e", needle, str(tmp_path / "calls.jsonl")],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert found.returncode == 1
+        assert found.stdout == ""
+
+
+def test_agent_errors_are_logged_without_returning_chunk_text(monkeypatch, tmp_path):
+    monkeypatch.setattr(audit, "LOG_PATH", tmp_path / "calls.jsonl")
+
+    def explode(question, team):
+        raise RuntimeError(RESTRICTED)
+
+    monkeypatch.setattr("api.run_agent", explode)
+    response = client.post("/ask", json={"question": QUESTION}, headers={"X-API-Key": "finance_key"})
+    assert response.status_code == 500
+    assert response.json() == {"detail": "Error"}
+    assert RESTRICTED not in response.text
+    log_text = (tmp_path / "calls.jsonl").read_text(encoding="utf-8")
+    assert '"outcome": "error"' in log_text
+    assert '"team": "finance"' in log_text
+    assert RESTRICTED not in log_text
+    assert "finance_key" not in log_text
