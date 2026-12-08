@@ -1,0 +1,47 @@
+# GOOGLE_API_KEY and GEMINI_MODEL come from the project .env on the host.
+# That file is not copied into the image.
+
+x-app: &app
+  # Host network during the build so apt, pip, and the model download
+  # use the machine's DNS. The running containers stay on the compose network.
+  build:
+    context: .
+    network: host
+  image: secure-assistant
+  env_file:
+    - .env
+  volumes:
+    - chroma_data:/app/chroma_db
+    - logs_data:/app/logs
+
+services:
+  api:
+    <<: *app
+    command: ["api"]
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 180s
+
+  mcp:
+    <<: *app
+    command: ["mcp"]
+    ports:
+      - "8001:8001"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+volumes:
+  chroma_data:
+  logs_data:
