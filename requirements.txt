@@ -1,0 +1,5 @@
+# Python 3.11
+chromadb==0.5.23
+sentence-transformers==3.4.1
+PyYAML==6.0.2
+pytest==8.3.5

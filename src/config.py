@@ -1,0 +1,16 @@
+"""Paths and model settings for ingestion and retrieval."""
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS_DIR = ROOT / "data" / "docs"
+CHROMA_DIR = ROOT / "chroma_db"
+COLLECTION_NAME = "knowledge"
+
+EMBED_MODEL = "BAAI/bge-small-en-v1.5"
+# Official bge-small-en-v1.5 query instruction. Passages are not prefixed with it.
+QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
+RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+RETRIEVE_K = 20
+DEFAULT_K = 5
