@@ -18,3 +18,10 @@ RETRIEVE_K = 20
 DEFAULT_K = 5
 # Cross-encoder relevance logit. Grade keeps a chunk only when its score is at least this value.
 RERANK_SCORE_THRESHOLD = 0.0
+
+
+def load_env() -> None:
+    """Load .env for local runs. Variables already set in the environment win."""
+    from dotenv import load_dotenv
+
+    load_dotenv(ROOT / ".env", override=False)

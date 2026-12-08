@@ -220,6 +220,10 @@ def build_graph(llm: object | None = None, search_fn=None):
 
 def run_agent(question: str, team: str, llm: object | None = None, search_fn=None) -> dict:
     """Run one question. `team` is chosen by the API from the key."""
+    if search_fn is None:
+        from retrieve import ensure_index
+
+        ensure_index()
     graph = build_graph(llm=llm, search_fn=search_fn)
     final = graph.invoke(
         {

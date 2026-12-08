@@ -1,10 +1,12 @@
 """POST /ask authentication, team source, and call log."""
 
 import subprocess
+import time
 
 from fastapi.testclient import TestClient
 
 import audit
+import llm as llm_mod
 from api import app
 
 client = TestClient(app)
@@ -80,6 +82,58 @@ def test_ask_uses_team_from_the_key_and_logs_without_secrets(monkeypatch, tmp_pa
         )
         assert found.returncode == 1
         assert found.stdout == ""
+
+
+def test_gemini_timeout_returns_503_without_hanging(monkeypatch, tmp_path):
+    assert llm_mod.LLM_TIMEOUT_SECONDS == 30
+    monkeypatch.setattr(llm_mod, "LLM_TIMEOUT_SECONDS", 0.05)
+    monkeypatch.setattr(audit, "LOG_PATH", tmp_path / "calls.jsonl")
+    monkeypatch.setattr("retrieve.ensure_index", lambda chroma_path=None: None)
+
+    class Slow:
+        def __init__(self):
+            self.calls = 0
+
+        def invoke(self, messages):
+            self.calls += 1
+            time.sleep(2)
+            return "ON_TOPIC"
+
+    model = Slow()
+    monkeypatch.setattr("agent._llm", lambda llm=None: model)
+    started = time.perf_counter()
+    response = client.post("/ask", json={"question": QUESTION}, headers={"X-API-Key": "hr_key"})
+    elapsed = time.perf_counter() - started
+    assert elapsed < 1
+    assert model.calls == 1
+    assert response.status_code == 503
+    assert response.json() == {"detail": "Unavailable"}
+    log_text = (tmp_path / "calls.jsonl").read_text(encoding="utf-8")
+    assert '"outcome": "error"' in log_text
+    assert "hr_key" not in log_text
+
+
+def test_empty_vector_index_returns_a_clear_error(monkeypatch, tmp_path):
+    monkeypatch.setattr(audit, "LOG_PATH", tmp_path / "calls.jsonl")
+    monkeypatch.setattr("retrieve.CHROMA_DIR", tmp_path / "chroma")
+
+    def forbid_llm(llm=None):
+        raise AssertionError("model should not be called")
+
+    def forbid_embed(query):
+        raise AssertionError("embedder should not run")
+
+    monkeypatch.setattr("agent._llm", forbid_llm)
+    monkeypatch.setattr("retrieve.embed_query", forbid_embed)
+    started = time.perf_counter()
+    response = client.post("/ask", json={"question": QUESTION}, headers={"X-API-Key": "general_key"})
+    elapsed = time.perf_counter() - started
+    assert elapsed < 5
+    assert response.status_code == 503
+    assert response.json() == {"detail": "Vector index is empty"}
+    log_text = (tmp_path / "calls.jsonl").read_text(encoding="utf-8")
+    assert '"outcome": "error"' in log_text
+    assert "general_key" not in log_text
 
 
 def test_agent_errors_are_logged_without_returning_chunk_text(monkeypatch, tmp_path):

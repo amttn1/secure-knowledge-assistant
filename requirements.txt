@@ -6,4 +6,7 @@ pytest==8.3.5
 langgraph==1.0.5
 langchain-google-genai==4.1.1
 fastapi==0.128.0
+uvicorn==0.56.0
+pydantic==2.14.4
+python-dotenv==1.2.4
 httpx==0.28.1

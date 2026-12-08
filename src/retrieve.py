@@ -3,9 +3,15 @@
 from pathlib import Path
 
 import chromadb
+from chromadb.errors import InvalidCollectionException, NotFoundError
 
 from config import CHROMA_DIR, COLLECTION_NAME, DEFAULT_K, RETRIEVE_K
 from models import embed_query, reranker
+
+
+class EmptyIndex(RuntimeError):
+    """The vector collection is missing or has no chunks."""
+
 
 def team_filter(team: str) -> dict:
     """Documents tagged for everyone, plus documents tagged for this team."""
@@ -13,9 +19,22 @@ def team_filter(team: str) -> dict:
 
 
 def get_collection(chroma_path: Path | None = None):
+    """Open the knowledge collection. Missing or empty is a hard error, not zero hits."""
     path = chroma_path or CHROMA_DIR
+    path.mkdir(parents=True, exist_ok=True)
     client = chromadb.PersistentClient(path=str(path))
-    return client.get_collection(name=COLLECTION_NAME)
+    try:
+        collection = client.get_collection(name=COLLECTION_NAME)
+    except (InvalidCollectionException, NotFoundError) as exc:
+        raise EmptyIndex("Vector index is empty") from exc
+    if collection.count() == 0:
+        raise EmptyIndex("Vector index is empty")
+    return collection
+
+
+def ensure_index(chroma_path: Path | None = None) -> None:
+    """Fail before any embedding or model call when the index has not been built."""
+    get_collection(chroma_path)
 
 
 def _row(document: str, metadata: dict, score: float | None = None) -> dict:

@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from ingest import ingest
-from retrieve import get_collection, get_section, list_sources, search
+from retrieve import EmptyIndex, get_collection, get_section, list_sources, search
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "data" / "docs"
@@ -30,6 +30,15 @@ def chroma_path(tmp_path_factory):
     path = tmp_path_factory.mktemp("chroma")
     ingest(DOCS, path)
     return path
+
+
+def test_empty_vector_index_fails_before_embedding(monkeypatch, tmp_path):
+    def forbid_embed(query):
+        raise AssertionError("embedder should not run")
+
+    monkeypatch.setattr("retrieve.embed_query", forbid_embed)
+    with pytest.raises(EmptyIndex, match="Vector index is empty"):
+        search("annual leave", "hr", chroma_path=tmp_path)
 
 
 def test_finance_never_gets_hr_chunks(chroma_path):

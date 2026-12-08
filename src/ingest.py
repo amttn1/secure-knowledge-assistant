@@ -8,7 +8,7 @@ from pathlib import Path
 import chromadb
 import yaml
 
-from config import CHROMA_DIR, COLLECTION_NAME, DOCS_DIR
+from config import CHROMA_DIR, COLLECTION_NAME, DOCS_DIR, load_env
 from models import embed_passages
 
 _H1 = re.compile(r"^#(?!#)\s+(.+?)\s*$")
@@ -194,6 +194,7 @@ def ingest(docs_dir: Path | None = None, chroma_path: Path | None = None) -> int
 
 
 def main() -> None:
+    load_env()
     count = ingest()
     print(f"Indexed {count} chunks into {CHROMA_DIR}")
 
