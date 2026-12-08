@@ -5,6 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DOCS_DIR = ROOT / "data" / "docs"
 CHROMA_DIR = ROOT / "chroma_db"
+KEYS_PATH = ROOT / "config" / "keys.yaml"
+LOG_PATH = ROOT / "logs" / "calls.jsonl"
 COLLECTION_NAME = "knowledge"
 
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
