@@ -44,7 +44,7 @@ graph TD;
 	classDef last fill:#bfb6fc
 ```
 
-**`/ask` API.** FastAPI serves `POST /ask` on port 8000. The caller sends header `X-API-Key` and body `{"question": "..."}`. A successful response is `{"answer": "...", "citations": [{"doc", "section", "version"}]}`. `GET /health` is unauthenticated and is what the Compose healthcheck uses.
+**`/ask` API.** FastAPI serves `POST /ask` on port 8000. The caller sends header `X-API-Key` and body `{"question": "..."}`. A successful response is `{"answer": "...", "citations": [{"doc", "section", "version"}]}`. `GET /health` is unauthenticated and is what the Compose healthcheck uses. If the Gemini API is unavailable after retries with backoff, the endpoint returns HTTP 503 with a short generic `detail` message (for example `Service temporarily unavailable`) instead of an answer or a refusal. A failed model call is never presented as "I don't know".
 
 **MCP server.** FastMCP serves streamable HTTP on port 8001 at `/mcp`. The key is read from `Authorization: Bearer <api key>`. The tools are `search_knowledge(query)`, `get_document_section(doc_id, section)`, and `list_sources()`. None of them accept a team argument. A section the caller cannot see and a section that does not exist both return the string `Not found`.
 
@@ -85,7 +85,9 @@ These four strings are the demo credentials. Only their SHA-256 hashes are store
 | `hr_key` | `hr` | `hr` and `all` (8 documents) |
 | `finance_key` | `finance` | `finance` and `all` (8 documents) |
 | `general_key` | `general` | `all` only (5 documents) |
-| `revoked_key` | revoked | nothing; same 401 as a missing or unknown key |
+| `revoked_key` | `hr` (revoked) | nothing; same 401 as a missing or unknown key |
+
+These are demo credentials for local testing only. For a real deployment, issue new random keys and store only their SHA-256 hashes in `config/keys.yaml`.
 
 `all` documents are the code of conduct, IT security handbook, office hours and holiday list, incident runbook, and employee handbook. HR adds the current leave policy, salary bands, and the disciplinary process. Finance adds the expense policy, budget approval guideline, and audit checklist.
 
