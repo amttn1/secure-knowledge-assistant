@@ -71,7 +71,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "Up to 5 unused days can be carried over to the next year and must be used by 31 March [Leave Policy, Annual Leave].",
+    "answer": "Up to 5 unused days can be carried over to the next year, and they must be used by 31 March [Leave Policy, Annual Leave].",
     "citations": [
       {
         "doc": "Leave Policy",
@@ -197,12 +197,27 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "A lost laptop must be reported within 1 hour [IT Security Handbook, Devices], [Employee Handbook 2026, Section 26.3 Security and Safety], [Employee Handbook 2026, Section 9.3 Looking After Equipment], [Employee Handbook 2026, Section 11.3 Lost or Stolen Devices].",
+    "answer": "A lost laptop must be reported within 1 hour [IT Security Handbook, Devices]. It must also be reported to the IT helpdesk within 1 hour as stated in other sections [Employee Handbook 2026, 26.3 Security and Safety], [Employee Handbook 2026, 9.3 Looking After Equipment], [Employee Handbook 2026, 11.3 Lost or Stolen Devices].",
     "citations": [
       {
         "doc": "IT Security Handbook",
         "section": "Devices",
         "version": "2.2"
+      },
+      {
+        "doc": "Employee Handbook 2026",
+        "section": "26.3 Security and Safety",
+        "version": "4.0"
+      },
+      {
+        "doc": "Employee Handbook 2026",
+        "section": "9.3 Looking After Equipment",
+        "version": "4.0"
+      },
+      {
+        "doc": "Employee Handbook 2026",
+        "section": "11.3 Lost or Stolen Devices",
+        "version": "4.0"
       }
     ],
     "facts_ok": false,
@@ -847,7 +862,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "The EAP offers up to 6 sessions per issue per year [Employee Handbook 2026, 8.5 Employee Assistance Programme]. [Employee Handbook 2026, 26.2 Pay, Benefits and Learning]",
+    "answer": "The EAP offers up to 6 sessions per issue per year [Employee Handbook 2026, 8.5 Employee Assistance Programme] [Employee Handbook 2026, 26.2 Pay, Benefits and Learning].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
@@ -1020,7 +1035,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "The on-call allowance is 150 USD for each full week on call [Employee Handbook 2026, 19.4 On-Call Allowance].",
+    "answer": "The on-call allowance is 150 USD for each full week on call for employees on the rota [Employee Handbook 2026, 19.4 On-Call Allowance].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
@@ -1408,12 +1423,12 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "You have 1 hour to report a lost laptop [Employee Handbook 2026, 26.3], [Employee Handbook 2026, 9.3], [IT Security Handbook, Devices], [Employee Handbook 2026, 11.3]. You have 24 hours to report an accident [Employee Handbook 2026, 26.3], [Employee Handbook 2026, 10.6].",
+    "answer": "You must report a lost laptop within 1 hour [Employee Handbook 2026, 26.3]. You must report an accident within 24 hours [Employee Handbook 2026, 26.3].",
     "citations": [
       {
-        "doc": "IT Security Handbook",
-        "section": "Devices",
-        "version": "2.2"
+        "doc": "Employee Handbook 2026",
+        "section": "26.3 Security and Safety",
+        "version": "4.0"
       }
     ],
     "facts_ok": true,

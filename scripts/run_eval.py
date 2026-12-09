@@ -4,8 +4,10 @@ Hit@5 calls search() directly. Answer accuracy calls POST /ask.
 An HTTP or network error after one 503 retry is a failed call, not a refusal.
 
     .venv/bin/python scripts/run_eval.py
+    .venv/bin/python scripts/run_eval.py --only Q2,Q5 --pause 1
 """
 
+import argparse
 import json
 import sys
 import time
@@ -22,7 +24,7 @@ from retrieve import search
 GOLDEN_PATH = ROOT / "eval" / "golden.json"
 RESULTS_PATH = ROOT / "eval" / "results.json"
 ASK_URL = "http://127.0.0.1:8000/ask"
-PAUSE_SECONDS = 8
+DEFAULT_PAUSE_SECONDS = 8
 TEAMS = {"hr_key": "hr", "finance_key": "finance", "general_key": "general"}
 
 
@@ -94,13 +96,13 @@ def ask_once(question: str, key: str) -> dict:
     }
 
 
-def ask(question: str, key: str) -> dict:
+def ask(question: str, key: str, pause: float) -> dict:
     """Call /ask. A 503 is retried once. Any error after that stays an error."""
     result = ask_once(question, key)
     result["attempts"] = 1
     if result["status"] != 503:
         return result
-    time.sleep(PAUSE_SECONDS)
+    time.sleep(pause)
     result = ask_once(question, key)
     result["attempts"] = 2
     return result
@@ -113,10 +115,10 @@ def returned_citation_ok(citations: list[dict], acceptable: list[dict]) -> bool:
     return False
 
 
-def evaluate(item: dict) -> dict:
+def evaluate(item: dict, pause: float) -> dict:
     team = TEAMS[item["key"]]
     hit, retrieved = hit_at_5(item["question"], team, item["acceptable_citations"])
-    reply = ask(item["question"], item["key"])
+    reply = ask(item["question"], item["key"], pause)
     error = reply["error"]
     facts_ok = False
     citation_ok = False
@@ -140,6 +142,80 @@ def evaluate(item: dict) -> dict:
     }
 
 
+def question_ids(only: str) -> list[int] | None:
+    """Parse 'Q2,Q5' into ids. An empty value means every question."""
+    text = only.strip()
+    if not text:
+        return None
+    ids: list[int] = []
+    seen: set[int] = set()
+    for part in text.split(","):
+        token = part.strip()
+        number = token[1:] if token[:1] in "Qq" else token
+        if not token or not number.isdigit():
+            raise SystemExit(f"Unknown question id: {token or part!r}")
+        qid = int(number)
+        if qid not in seen:
+            seen.add(qid)
+            ids.append(qid)
+    return ids
+
+
+def merge_results(existing: list[dict], fresh: list[dict]) -> list[dict]:
+    """Replace rows with the same id. Keep every other saved row, in its original order."""
+    fresh_by_id = {row["id"]: row for row in fresh}
+    merged: list[dict] = []
+    seen: set[int] = set()
+    for row in existing:
+        qid = row["id"]
+        merged.append(fresh_by_id.get(qid, row))
+        seen.add(qid)
+    for row in fresh:
+        if row["id"] not in seen:
+            merged.append(row)
+            seen.add(row["id"])
+    return merged
+
+
+def load_results() -> list[dict]:
+    if not RESULTS_PATH.exists():
+        return []
+    data = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+    if not isinstance(data, list):
+        raise SystemExit("eval/results.json must be a list")
+    return data
+
+
+def summarize(rows: list[dict]) -> None:
+    hits = sum(1 for row in rows if row["hit5"])
+    correct = sum(1 for row in rows if row["answer_correct"])
+    failures = [row for row in rows if not row["hit5"] or not row["answer_correct"]]
+    total = len(rows)
+    print(f"Hit@5: {hits}/{total} ({100 * hits / total:.1f}%)")
+    print(f"Answer accuracy: {correct}/{total} ({100 * correct / total:.1f}%)")
+    print("Failures:")
+    if not failures:
+        print("(none)")
+    for row in failures:
+        print(failure_line(row))
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Score the 35 answerable questions in eval/golden.json.")
+    parser.add_argument(
+        "--only",
+        default="",
+        help="Comma-separated question IDs to run, such as Q2,Q5. Other saved results are kept.",
+    )
+    parser.add_argument(
+        "--pause",
+        type=float,
+        default=DEFAULT_PAUSE_SECONDS,
+        help=f"Seconds between questions (default {DEFAULT_PAUSE_SECONDS}).",
+    )
+    return parser.parse_args(argv)
+
+
 def failure_line(row: dict) -> str:
     reasons = []
     if row["error"]:
@@ -154,30 +230,35 @@ def failure_line(row: dict) -> str:
     return f"Q{row['id']}: {'; '.join(reasons)}"
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
     questions = json.loads(GOLDEN_PATH.read_text(encoding="utf-8"))
     if len(questions) != 35:
         raise SystemExit(f"Expected 35 questions, found {len(questions)}")
+    chosen = question_ids(args.only)
+    if chosen is not None:
+        known = {item["id"] for item in questions}
+        missing = [qid for qid in chosen if qid not in known]
+        if missing:
+            labels = ", ".join(f"Q{qid}" for qid in missing)
+            raise SystemExit(f"Unknown question id: {labels}")
+        by_id = {item["id"]: item for item in questions}
+        questions = [by_id[qid] for qid in chosen]
+        print("Running " + ", ".join(f"Q{item['id']}" for item in questions), flush=True)
+
     rows = []
     for index, item in enumerate(questions):
         print(f"Q{item['id']} {item['key']}", flush=True)
-        rows.append(evaluate(item))
+        rows.append(evaluate(item, args.pause))
         if index != len(questions) - 1:
-            time.sleep(PAUSE_SECONDS)
+            time.sleep(args.pause)
 
-    hits = sum(1 for row in rows if row["hit5"])
-    correct = sum(1 for row in rows if row["answer_correct"])
-    failures = [row for row in rows if not row["hit5"] or not row["answer_correct"]]
-    RESULTS_PATH.write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-    total = len(rows)
-    print(f"Hit@5: {hits}/{total} ({100 * hits / total:.1f}%)")
-    print(f"Answer accuracy: {correct}/{total} ({100 * correct / total:.1f}%)")
-    print("Failures:")
-    if not failures:
-        print("(none)")
-    for row in failures:
-        print(failure_line(row))
+    if chosen is None:
+        saved = rows
+    else:
+        saved = merge_results(load_results(), rows)
+    RESULTS_PATH.write_text(json.dumps(saved, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    summarize(saved)
     return 0
 
 
