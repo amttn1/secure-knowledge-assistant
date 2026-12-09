@@ -197,13 +197,8 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "A lost laptop must be reported within 1 hour to the IT helpdesk on extension 5000 [IT Security Handbook, Devices] [Employee Handbook 2026, 26.3 Security and Safety] [Employee Handbook 2026, 11.3 Lost or Stolen Devices].",
+    "answer": "Within 1 hour, to the IT helpdesk on extension 5000 [Employee Handbook 2026, 26.3 Security and Safety] [Employee Handbook 2026, 11.3 Lost or Stolen Devices] [IT Security Handbook, Devices].",
     "citations": [
-      {
-        "doc": "IT Security Handbook",
-        "section": "Devices",
-        "version": "2.2"
-      },
       {
         "doc": "Employee Handbook 2026",
         "section": "26.3 Security and Safety",
@@ -213,6 +208,11 @@
         "doc": "Employee Handbook 2026",
         "section": "11.3 Lost or Stolen Devices",
         "version": "4.0"
+      },
+      {
+        "doc": "IT Security Handbook",
+        "section": "Devices",
+        "version": "2.2"
       }
     ],
     "facts_ok": true,
@@ -291,7 +291,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "A 7,500 USD purchase needs department head approval [Budget and Purchase Approval Guideline, Approval Limits].",
+    "answer": "A purchase of 7,500 USD needs department head approval [Budget and Purchase Approval Guideline, Approval Limits].",
     "citations": [
       {
         "doc": "Budget and Purchase Approval Guideline",
@@ -375,7 +375,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "You can fly business class on flights of 6 hours or longer, provided you have written approval from a Vice President [Travel and Expense Policy, Air Travel].",
+    "answer": "Business class is allowed for flights of 6 hours or longer, but only with written approval from a Vice President [Travel and Expense Policy, Air Travel].",
     "citations": [
       {
         "doc": "Travel and Expense Policy",
@@ -464,17 +464,17 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "The office is open from 9:30 to 18:00, Monday to Friday [Office Hours and Holiday List 2026, Office Hours].",
+    "answer": "The office is open 9:30 to 18:00, Monday to Friday [Employee Handbook 2026, 26.1 Working Arrangements].",
     "citations": [
       {
-        "doc": "Office Hours and Holiday List 2026",
-        "section": "Office Hours",
-        "version": "1.0"
+        "doc": "Employee Handbook 2026",
+        "section": "26.1 Working Arrangements",
+        "version": "4.0"
       }
     ],
     "facts_ok": true,
-    "citation_ok": true,
-    "answer_correct": true
+    "citation_ok": false,
+    "answer_correct": false
   },
   {
     "id": 12,
@@ -499,8 +499,8 @@
         "section": "17.4 Formal Grievances"
       },
       {
-        "doc": "Employee Handbook 2026",
-        "section": "19.8 After the Incident"
+        "doc": "Incident Response Runbook",
+        "section": "Post-Incident Review"
       }
     ],
     "status": 200,
@@ -553,21 +553,11 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "Passwords must be at least 14 characters long [IT Security Handbook, Passwords and Access], [Employee Handbook 2026, 11.2 Passwords and Multi-Factor Authentication], [Employee Handbook 2026, 26.3 Security and Safety].",
+    "answer": "Passwords must be at least 14 characters long [Employee Handbook 2026, 11.2 Passwords and Multi-Factor Authentication].",
     "citations": [
-      {
-        "doc": "IT Security Handbook",
-        "section": "Passwords and Access",
-        "version": "2.2"
-      },
       {
         "doc": "Employee Handbook 2026",
         "section": "11.2 Passwords and Multi-Factor Authentication",
-        "version": "4.0"
-      },
-      {
-        "doc": "Employee Handbook 2026",
-        "section": "26.3 Security and Safety",
         "version": "4.0"
       }
     ],
@@ -647,7 +637,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "You can work from another country for a maximum of 20 working days per calendar year [Employee Handbook 2026, Section 5.3]. You must request it at least 30 days in advance [Employee Handbook 2026, Section 5.3].",
+    "answer": "You may work from another country for a maximum of 20 working days per calendar year [Employee Handbook 2026, 5.3 Working from Another Location], and you must request it at least 30 days in advance [Employee Handbook 2026, 5.3 Working from Another Location].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
@@ -689,7 +679,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "The home office stipend is a one-time amount of 500 USD [Employee Handbook 2026, 5.4 Home Office Support].",
+    "answer": "The home office stipend is a one-time 500 USD amount [Employee Handbook 2026, 5.4 Home Office Support].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
@@ -731,7 +721,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "A Performance Improvement Plan (PIP) lasts 60 days [Employee Handbook 2026, Section 6.6] [Employee Handbook 2026, Section 24.8] [Employee Handbook 2026, Section 26.4]. There are check-ins every two weeks [Employee Handbook 2026, Section 6.6] [Employee Handbook 2026, Section 26.4].",
+    "answer": "A Performance Improvement Plan lasts 60 days and includes a check-in every two weeks [Employee Handbook 2026, 6.6 Performance Improvement Plans].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
@@ -773,7 +763,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "The Company reimburses 75% of tuition fees, up to 3,000 USD per calendar year, for eligible part-time degrees [Employee Handbook 2026, Section 7.4]. You must repay the tuition support for a course if you leave the Company within 12 months of completing it [Employee Handbook 2026, Section 7.4].",
+    "answer": "The Company reimburses 75% of tuition fees, up to 3,000 USD per calendar year [Employee Handbook 2026, 7.4 Tuition Support for Degrees]. You must repay the tuition support for a course if you leave the Company within 12 months of completing that course [Employee Handbook 2026, 7.4 Tuition Support for Degrees].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
@@ -815,7 +805,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "The retirement match is 100% of your contributions up to 5% of your base salary, vesting immediately [Employee Handbook 2026, Section 8.3] [Employee Handbook 2026, Section 26.2].",
+    "answer": "100% of your contributions up to 5% of base salary, vesting immediately [Employee Handbook 2026, 8.3 Retirement Savings].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
@@ -899,7 +889,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "Laptops are replaced every 36 months [Employee Handbook 2026, 9.2 Laptop Refresh]. Engineers and designers who require higher specifications may be eligible for a refresh at 24 months with manager approval [Employee Handbook 2026, 9.2 Laptop Refresh].",
+    "answer": "Laptops are replaced every 36 months, though engineers and designers who need higher specifications may be eligible for a refresh at 24 months with manager approval [Employee Handbook 2026, 9.2 Laptop Refresh].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
@@ -983,7 +973,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "Compensation data has a data classification of Restricted [Employee Handbook 2026, 11.5 Data Classification].",
+    "answer": "Compensation data is classified as Restricted [Employee Handbook 2026, 11.5 Data Classification].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
@@ -1025,7 +1015,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "Employees on the rota receive an on-call allowance of 150 USD for each full week on call [Employee Handbook 2026, 19.4 On-Call Allowance].",
+    "answer": "The on-call allowance is 150 USD for each full week on call [Employee Handbook 2026, 19.4 On-Call Allowance].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
@@ -1061,7 +1051,7 @@
       },
       {
         "doc": "Employee Handbook 2026",
-        "section": "20.5 Offers and References"
+        "section": "21.2 Relocation Package"
       }
     ],
     "status": 200,
@@ -1109,7 +1099,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "For an international move, the relocation lump sum is 8,000 USD [Employee Handbook 2026, 21.2 Relocation Package]. You must repay a portion of the lump sum (reducing month by month) if you leave the Company within 12 months of a Company-requested relocation [Employee Handbook 2026, 21.3 Repayment].",
+    "answer": "For an international move, the relocation lump sum is 8,000 USD [Employee Handbook 2026, 21.2 Relocation Package]. You agree to repay a portion of the lump sum if you leave the Company within 12 months of a Company-requested relocation [Employee Handbook 2026, 21.3 Repayment].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
@@ -1156,17 +1146,11 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "The Singapore office provides a monthly meal voucher of 200 USD instead of a cafeteria [Employee Handbook 2026, 22.3 Singapore Office].",
-    "citations": [
-      {
-        "doc": "Employee Handbook 2026",
-        "section": "22.3 Singapore Office",
-        "version": "4.0"
-      }
-    ],
+    "answer": "The Singapore office provides a monthly meal voucher of 200 USD [Employee Handbook 2026, Singapore Office].",
+    "citations": [],
     "facts_ok": true,
-    "citation_ok": true,
-    "answer_correct": true
+    "citation_ok": false,
+    "answer_correct": false
   },
   {
     "id": 28,
@@ -1198,7 +1182,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "Each employee can take 2 paid volunteering days per year [Employee Handbook 2026, 23.5 Volunteering]. The company matches charitable donations up to 250 USD per employee per year [Employee Handbook 2026, 23.5 Volunteering].",
+    "answer": "Each employee can take 2 paid volunteering days per year [Employee Handbook 2026, 23.5 Volunteering]. The Company matches charitable donations up to 250 USD per employee per year [Employee Handbook 2026, 23.5 Volunteering].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
@@ -1282,7 +1266,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "Where eligible, affected employees receive a severance payment of 2 weeks of base salary for every full year of service [Employee Handbook 2026, 18.8 Redundancy and Restructuring].",
+    "answer": "Where eligible, a severance payment of 2 weeks of base salary for every full year of service applies [Employee Handbook 2026, 18.8 Redundancy and Restructuring].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
@@ -1324,7 +1308,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "A written post-incident review must be written within 5 working days [Incident Response Runbook, Post-Incident Review] [Employee Handbook 2026, 19.8 After the Incident].",
+    "answer": "A written post-incident review is required within 5 working days for every Severity 1 and Severity 2 incident [Incident Response Runbook, Post-Incident Review] [Employee Handbook 2026, 19.8 After the Incident].",
     "citations": [
       {
         "doc": "Incident Response Runbook",
@@ -1371,7 +1355,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "The notice period for a confirmed people manager is 90 days [Employee Handbook 2026, Section 3.6]. It is also stated as 90 days [Employee Handbook 2026, Section 27.4] and 90 days for people managers after probation [Employee Handbook 2026, Section 26.4].",
+    "answer": "The notice period for a confirmed people manager is 90 days from the employee and 90 days from the Company [Employee Handbook 2026, 3.6 Notice Periods].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
@@ -1460,7 +1444,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "6 months [Employee Handbook 2026, Section 3.5] [Employee Handbook 2026, Section 26.4] [Employee Handbook 2026, Section 27.4]",
+    "answer": "Employees who join as people managers have a probation period of 6 months [Employee Handbook 2026, 3.5 Probation].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
@@ -1502,7 +1486,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "A Severity 1 incident escalates to the engineering manager after 10 minutes if it is not acknowledged [Incident Response Runbook, Escalation] [Employee Handbook 2026, 19.3 Response Commitments].",
+    "answer": "A Severity 1 incident escalates automatically to the engineering manager if it is not acknowledged within 10 minutes [Incident Response Runbook, Escalation] [Employee Handbook 2026, 19.3 Response Commitments].",
     "citations": [
       {
         "doc": "Incident Response Runbook",
