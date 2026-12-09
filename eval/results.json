@@ -71,7 +71,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "Up to 5 unused days can be carried over to the next year, and they must be used by 31 March [Leave Policy, Annual Leave].",
+    "answer": "Up to 5 unused days can be carried over, and they must be used by 31 March [Leave Policy, Annual Leave].",
     "citations": [
       {
         "doc": "Leave Policy",
@@ -79,9 +79,9 @@
         "version": "2.0"
       }
     ],
-    "facts_ok": false,
+    "facts_ok": true,
     "citation_ok": true,
-    "answer_correct": false
+    "answer_correct": true
   },
   {
     "id": 3,
@@ -197,7 +197,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "A lost laptop must be reported within 1 hour [IT Security Handbook, Devices]. It must also be reported to the IT helpdesk within 1 hour as stated in other sections [Employee Handbook 2026, 26.3 Security and Safety], [Employee Handbook 2026, 9.3 Looking After Equipment], [Employee Handbook 2026, 11.3 Lost or Stolen Devices].",
+    "answer": "A lost laptop must be reported within 1 hour to the IT helpdesk on extension 5000 [IT Security Handbook, Devices] [Employee Handbook 2026, 26.3 Security and Safety] [Employee Handbook 2026, 11.3 Lost or Stolen Devices].",
     "citations": [
       {
         "doc": "IT Security Handbook",
@@ -211,18 +211,13 @@
       },
       {
         "doc": "Employee Handbook 2026",
-        "section": "9.3 Looking After Equipment",
-        "version": "4.0"
-      },
-      {
-        "doc": "Employee Handbook 2026",
         "section": "11.3 Lost or Stolen Devices",
         "version": "4.0"
       }
     ],
-    "facts_ok": false,
+    "facts_ok": true,
     "citation_ok": true,
-    "answer_correct": false
+    "answer_correct": true
   },
   {
     "id": 6,
@@ -694,7 +689,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "The home office stipend is a one-time amount of 500 USD [Employee Handbook 2026, Section 5.4] [Employee Handbook 2026, Section 26.1].",
+    "answer": "The home office stipend is a one-time amount of 500 USD [Employee Handbook 2026, 5.4 Home Office Support].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
@@ -862,16 +857,11 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "The EAP offers up to 6 sessions per issue per year [Employee Handbook 2026, 8.5 Employee Assistance Programme] [Employee Handbook 2026, 26.2 Pay, Benefits and Learning].",
+    "answer": "The EAP offers up to 6 sessions per issue per year at no cost [Employee Handbook 2026, 8.5 Employee Assistance Programme].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
         "section": "8.5 Employee Assistance Programme",
-        "version": "4.0"
-      },
-      {
-        "doc": "Employee Handbook 2026",
-        "section": "26.2 Pay, Benefits and Learning",
         "version": "4.0"
       }
     ],
@@ -951,17 +941,17 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "The assembly point at the Pune office is the garden opposite the main entrance [Employee Handbook 2026, Section: 10.3 Assembly Points].",
+    "answer": "Based on the provided documents, the assembly point at the Pune office is the garden opposite the main entrance [Employee Handbook 2026, 10.3 Assembly Points].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
-        "section": "22.2 Pune Office",
+        "section": "10.3 Assembly Points",
         "version": "4.0"
       }
     ],
     "facts_ok": true,
-    "citation_ok": false,
-    "answer_correct": false
+    "citation_ok": true,
+    "answer_correct": true
   },
   {
     "id": 23,
@@ -1035,7 +1025,7 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "The on-call allowance is 150 USD for each full week on call for employees on the rota [Employee Handbook 2026, 19.4 On-Call Allowance].",
+    "answer": "Employees on the rota receive an on-call allowance of 150 USD for each full week on call [Employee Handbook 2026, 19.4 On-Call Allowance].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
@@ -1166,17 +1156,17 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "The Singapore office provides a monthly meal voucher instead of a cafeteria [Employee Handbook 2026, Section 8.6] [Employee Handbook 2026, Section 22.3].",
+    "answer": "The Singapore office provides a monthly meal voucher of 200 USD instead of a cafeteria [Employee Handbook 2026, 22.3 Singapore Office].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
-        "section": "8.6 Cafeteria and Refreshments",
+        "section": "22.3 Singapore Office",
         "version": "4.0"
       }
     ],
-    "facts_ok": false,
-    "citation_ok": false,
-    "answer_correct": false
+    "facts_ok": true,
+    "citation_ok": true,
+    "answer_correct": true
   },
   {
     "id": 28,
@@ -1423,17 +1413,22 @@
     "status": 200,
     "attempts": 1,
     "error": null,
-    "answer": "You must report a lost laptop within 1 hour [Employee Handbook 2026, 26.3]. You must report an accident within 24 hours [Employee Handbook 2026, 26.3].",
+    "answer": "You must report a lost laptop within 1 hour [Employee Handbook 2026, 11.3 Lost or Stolen Devices]. You must report an accident within 24 hours [Employee Handbook 2026, 10.6 Reporting Accidents and Near Misses].",
     "citations": [
       {
         "doc": "Employee Handbook 2026",
-        "section": "26.3 Security and Safety",
+        "section": "11.3 Lost or Stolen Devices",
+        "version": "4.0"
+      },
+      {
+        "doc": "Employee Handbook 2026",
+        "section": "10.6 Reporting Accidents and Near Misses",
         "version": "4.0"
       }
     ],
     "facts_ok": true,
-    "citation_ok": false,
-    "answer_correct": false
+    "citation_ok": true,
+    "answer_correct": true
   },
   {
     "id": 34,

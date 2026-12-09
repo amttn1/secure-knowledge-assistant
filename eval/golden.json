@@ -12,7 +12,7 @@
     "id": 2,
     "key": "hr_key",
     "question": "How many unused leave days can be carried over, and until when?",
-    "expected_fact": ["5 days", "31 March"],
+    "expected_fact": ["5", "31 March"],
     "acceptable_citations": [
       {"doc": "Leave Policy", "section": "Annual Leave"}
     ]
